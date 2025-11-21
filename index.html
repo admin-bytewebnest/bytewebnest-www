@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BYTEWEBNEST — форма проекта</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bwn-wrapper">
+
+    <!-- Верх: BYTE → WEB → NEST + переключатель темы -->
+    <div class="bwn-topbar">
+        <div class="bwn-flow">
+            <div class="bwn-pill" data-stage="byte"><span>BYTE</span></div>
+            <div class="bwn-flow-line" data-stage="line-1"></div>
+            <div class="bwn-pill" data-stage="web"><span>WEB</span></div>
+            <div class="bwn-flow-line" data-stage="line-2"></div>
+            <div class="bwn-pill" data-stage="nest"><span>NEST</span></div>
+        </div>
+
+        <div class="theme-toggle">
+            <label>
+                <span>Тёмная</span>
+                <input type="checkbox" id="themeToggle">
+                <div class="theme-toggle-switch"></div>
+                <span>Светлая</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Карточка формы -->
+    <div class="bwn-form">
+        <div class="bwn-form-header">
+            <div>
+                <div class="bwn-form-title">bytewebnest / запрос</div>
+                <div class="bwn-form-heading">Форма запроса проекта</div>
+                <div class="bwn-form-sub">
+                    Заполните форму — и мы поможем превратить идею в живой цифровой продукт,
+                    где технологии остаются человечными.
+                </div>
+            </div>
+            <div class="bwn-chip">Когда разговор важнее продажи</div>
+        </div>
+
+        <form>
+            <div class="bwn-grid">
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Имя и фамилия</label>
+                        <span class="field-hint">как к вам обращаться</span>
+                    </div>
+                    <input type="text" placeholder="Например, Богдан">
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Email</label>
+                        <span class="field-hint">для обратной связи</span>
+                    </div>
+                    <input type="email" placeholder="you@example.com">
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Telegram / WhatsApp</label>
+                        <span class="field-hint">по желанию</span>
+                    </div>
+                    <input type="tel" placeholder="+380…">
+                </div>
+
+                <div class="field">
+                    <label>Компания / бренд</label>
+                    <input type="text" placeholder="Название проекта или бренда">
+                </div>
+
+                <div class="field">
+                    <label>Сайт (если есть)</label>
+                    <input type="url" placeholder="https://">
+                </div>
+
+                <div class="field">
+                    <label>Как вы о нас узнали?</label>
+                    <input type="search" placeholder="Поиск, YouTube, рекомендация…">
+                </div>
+
+                <div class="field">
+                    <label>Желаемая дата старта</label>
+                    <input type="date">
+                </div>
+
+                <div class="field">
+                    <label>Удобное время звонка</label>
+                    <input type="time">
+                </div>
+
+                <div class="field">
+                    <label>Акцентный цвет интерфейса</label>
+                    <input type="color" value="#00ffff">
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Тип проекта</label>
+                    </div>
+                    <select>
+                        <option>Лендинг / сайт BYTEWEBNEST</option>
+                        <option>BYTEWEBNEST CONNECT (звонки + чат)</option>
+                        <option>Дизайн интерфейса</option>
+                        <option>Веб-приложение / SaaS</option>
+                        <option>Другое (опишу в комментариях)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Уровень срочности</label>
+                        <span class="field-hint">0 — спокойно, 100 — «нужно вчера»</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="25">
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label>Файл</label>
+                        <span class="field-hint">бриф, ТЗ, скрины</span>
+                    </div>
+                    <input type="file">
+                </div>
+
+                <div class="field full">
+                    <div class="field-label-row">
+                        <label>Краткое описание проекта</label>
+                        <span class="field-hint">в 2–3 предложениях</span>
+                    </div>
+                    <textarea placeholder="Что хотите создать, для кого и зачем?"></textarea>
+                </div>
+
+                <div class="field full">
+                    <div class="field-label-row">
+                        <label>Детали и комментарии</label>
+                        <span class="field-hint">чем больше контекста — тем лучше</span>
+                    </div>
+                    <textarea rows="4" placeholder="Функционал, стиль, примеры сайтов, бюджетные рамки, важные нюансы…"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Кто вы в этом проекте?</label>
+                    <div class="bwn-inline-group">
+                        <label><input type="radio" name="role"> Создатель / владелец</label>
+                        <label><input type="radio" name="role"> Маркетолог / менеджер</label>
+                        <label><input type="radio" name="role"> Инвестор</label>
+                        <label><input type="radio" name="role"> Другое</label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label>Предпочитаемый язык общения</label>
+                    <div class="bwn-inline-group">
+                        <label><input type="radio" name="lang"> Українська</label>
+                        <label><input type="radio" name="lang"> Русский</label>
+                        <label><input type="radio" name="lang"> English</label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <div class="bwn-checkbox-row">
+                        <input type="checkbox" id="agree">
+                        <label for="agree">
+                            Я согласен(на), что BYTEWEBNEST свяжется со мной по указанным контактам
+                            и использует данные только в рамках осмысленного диалога, а не спама.
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bwn-footer">
+                <div class="bwn-footer-note">
+                    Нажимая «Отправить запрос», вы запускаете не воронку продаж, а разговор.
+                </div>
+                <div class="bwn-actions">
+                    <button type="reset" class="btn btn-ghost">Сбросить</button>
+                    <button type="submit" class="btn btn-primary">Отправить запрос</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

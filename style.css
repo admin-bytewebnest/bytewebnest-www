@@ -1,0 +1,556 @@
+:root {
+    /* Тёмная тема по умолчанию */
+    --urgency-color: var(--accent); /* по умолчанию */
+    --bg-main: #050507;
+    --bg-card: rgba(10, 10, 15, 0.8);
+    --border-neon: rgba(0, 255, 255, 0.5);
+    --border-soft: rgba(0, 255, 255, 0.2);
+    --text-main: #e5f7ff;
+    --text-soft: #9aa3b8;
+    --accent: #00ffff;
+    --accent-2: #6b5bff;
+    --shadow-neon: 0 0 24px rgba(0, 255, 255, 0.3);
+    --input-bg: rgba(8, 12, 18, 0.9);
+}
+
+body.bwn-light {
+    --bg-main: #f6f7f9;                           /* премиальный молочный фон */
+    --bg-card: rgba(255, 255, 255, 0.85);          /* мягкая белая карточка */
+    
+    --border-neon: rgba(180, 200, 220, 0.45);      /* серебристые границы */
+    --border-soft: rgba(170, 185, 205, 0.35);      /* мягкие светло-серые линии */
+
+    --text-main: #1e1f24;                          /* глубокий графитовый текст */
+    --text-soft: #626b78;                          /* нейтрально-холодный серый */
+
+    --accent: #6bc7ff;                             /* нежный бирюзовый акцент */
+    --accent-2: #8daeff;                           /* мягкий голубой для подсветки */
+
+    --shadow-neon: 0 0 22px rgba(120, 160, 200, 0.20); /* мягкий "воздушный" блёр */
+
+    --input-bg: rgba(255, 255, 255, 0.65);         /* нежный, чистый фон для полей */
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 80%, rgba(150, 80, 255, 0.25), transparent 55%),
+        var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.bwn-wrapper {
+    width: 100%;
+    max-width: 1080px;
+}
+
+/* ---------------- BYTE → WEB → NEST ---------------- */
+
+.bwn-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.bwn-flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bwn-pill {
+    position: relative;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(30,30,60,0.6));
+    backdrop-filter: blur(8px);
+    opacity: 0.5;
+    transition: 0.35s ease;
+}
+
+.bwn-pill span {
+    position: relative;
+    z-index: 2;
+}
+
+/* внутреннее свечение, “дыхание” */
+.bwn-pill--active {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(0,255,255,0.45);
+    opacity: 1;
+    transform: translateY(-1px);
+    animation: bwnBreath 2.4s ease-in-out infinite;
+}
+
+.bwn-pill--dim {
+    opacity: 0.35;
+    box-shadow: none;
+}
+
+.bwn-pill::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 0 0, rgba(0,255,255,0.3), transparent 60%);
+    opacity: 0;
+    transition: 0.35s ease;
+    mix-blend-mode: screen;
+}
+
+.bwn-pill--active::before {
+    opacity: 0.8;
+}
+
+@keyframes bwnBreath {
+    0% { transform: translateY(-1px) scale(1); box-shadow: 0 0 16px rgba(0,255,255,0.45); }
+    50% { transform: translateY(-1px) scale(1.04); box-shadow: 0 0 26px rgba(0,255,255,0.7); }
+    100% { transform: translateY(-1px) scale(1); box-shadow: 0 0 16px rgba(0,255,255,0.45); }
+}
+
+.bwn-flow-line {
+    width: 42px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,255,0.35), transparent);
+    position: relative;
+    overflow: hidden;
+    opacity: 0.4;
+}
+
+.bwn-flow-line--glow {
+    opacity: 0.9;
+}
+
+.bwn-flow-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    transform: translateX(-120%);
+}
+
+/* импульс по линии */
+.bwn-flow-line--pulse::after {
+    animation: bwnPulseLine 1.2s linear forwards;
+}
+
+@keyframes bwnPulseLine {
+    0% { transform: translateX(-120%); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateX(130%); opacity: 0; }
+}
+
+/* ---------------- Переключатель темы ---------------- */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.theme-toggle label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.theme-toggle-switch {
+    width: 40px;
+    height: 20px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-soft);
+    position: relative;
+    transition: 0.25s;
+}
+
+.theme-toggle-switch::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    top: 1px;
+    left: 2px;
+    transition: 0.25s;
+    box-shadow: 0 0 10px rgba(0,255,255,0.6);
+}
+
+#themeToggle {
+    display: none;
+}
+
+#themeToggle:checked + .theme-toggle-switch {
+    background: rgba(255,255,255,0.9);
+}
+
+#themeToggle:checked + .theme-toggle-switch::after {
+    left: 20px;
+    box-shadow: 0 0 10px rgba(0,120,255,0.6);
+}
+
+/* ---------------- Карточка формы ---------------- */
+
+.bwn-form {
+    padding: 32px 26px 30px;
+    border-radius: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    box-shadow: var(--shadow-neon);
+    position: relative;
+    overflow: hidden;
+}
+
+.bwn-form::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 0 0, rgba(0,255,255,0.16), transparent 60%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.bwn-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 26px;
+    gap: 16px;
+}
+
+.bwn-form-title {
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+}
+
+.bwn-form-heading {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.bwn-form-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.bwn-chip {
+    font-size: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+}
+
+/* ---------------- GRID ---------------- */
+
+.bwn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.field-hint {
+    font-size: 10px;
+    color: var(--accent-2);
+    opacity: 0.85;
+}
+
+.field label {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.1s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(154, 163, 184, 0.85);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(0,255,255,0.35);
+    transform: translateY(-1px);
+}
+
+select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+                      linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 13px, calc(100% - 11px) 13px;
+    background-size: 7px 7px, 7px 7px;
+    background-repeat: no-repeat;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input[type="color"] {
+    padding: 0;
+    height: 40px;
+}
+
+input[type="range"] {
+    padding: 0;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg, 
+        var(--urgency-color), 
+        var(--urgency-color)
+    );
+    transition: background 0.3s ease;
+}
+
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #000;
+    background: #fff;
+    margin-top: -6px;
+    box-shadow: 0 0 12px rgba(0,255,255,0.7);
+}
+input[type="range"]::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--urgency-color);
+}
+
+
+input[type="file"] {
+    padding: 9px 10px;
+    font-size: 12px;
+}
+
+/* Inline группы */
+
+.bwn-inline-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+}
+
+.bwn-inline-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.bwn-inline-group input {
+    width: auto;
+}
+
+.bwn-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.bwn-checkbox-row input[type="checkbox"] {
+    margin-top: 2px;
+    width: auto;           /* фикс растягивания */
+    margin-top: 2px;       /* идеально выравнивает по вертикали */
+    flex-shrink: 0;        /* чтобы не сжимался */
+}
+
+/* ---------------- Низ формы ---------------- */
+
+.bwn-footer {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bwn-footer-note {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.bwn-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.btn-primary {
+    background: radial-gradient(circle at 0 0, rgba(0,255,255,0.45), transparent 55%),
+                linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #000;
+    box-shadow: 0 0 18px rgba(0,255,255,0.45);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 0 26px rgba(0,255,255,0.6);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-soft);
+    border-color: var(--border-soft);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---------------- Адаптив ---------------- */
+
+@media (max-width: 960px) {
+    .bwn-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .bwn-form {
+        padding: 24px 18px 22px;
+    }
+
+    .bwn-form-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bwn-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .bwn-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .bwn-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+body.bwn-light .bwn-pill--active {
+    color: #4ea0d6; /* мягкий голубой */
+    border-color: rgba(120,160,200,0.7);
+    box-shadow: 0 0 14px rgba(150,180,210,0.45);
+}
+
+body.bwn-light .bwn-flow-line {
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(150,170,200,0.5), 
+        transparent
+    );
+    opacity: 0.55;
+}
+
+body.bwn-light .bwn-flow-line--glow {
+    opacity: 0.9;
+}
+
+body.bwn-light .bwn-flow-line--pulse::after {
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(200,220,240,1), 
+        transparent
+    );
+}
+
